@@ -8,7 +8,7 @@
 export selection="(◕_◕)"
 export var25042301="(°_°)"
 export var25070203="°(◕_◕)°"
-export ver="PRY.260108"
+export ver="PRY.260909"
 
 export var24051101
 var24051101=$(date +%y%m%d)																																			# Variable date année-mois-jour
@@ -32,7 +32,12 @@ fct001(){
 
 url=$(NEWT_COLORS="$info" whiptail --title "$ver" --inputbox "Entrez l'URL" 10 60 3>&1 1>&2 2>&3)
 
-yt-dlp -x --audio-format m4a $url
+#yt-dlp -x --audio-format m4a $url
+#yt-dlp --js-runtime node --remote-components ejs:github --cookies-from-browser chrome -x --audio-format m4a "$url"
+#yt-dlp --downloader ffmpeg --js-runtime node --remote-components ejs:github --cookies-from-browser chrome -x --audio-format best "$url"
+#yt-dlp -f "ba[ext=webm]/ba" --downloader aria2c --js-runtime node --remote-components ejs:github --cookies-from-browser chrome "$url"
+
+yt-dlp -f "ba[ext=webm]/ba" -x --audio-format opus --downloader aria2c --js-runtime node --remote-components ejs:github --cookies-from-browser chrome "$url"
 
 fct999
 
@@ -42,7 +47,11 @@ fct002(){
 
 url=$(NEWT_COLORS="$info" whiptail --title "$ver" --inputbox "Entrez l'URL" 10 60 3>&1 1>&2 2>&3)
 
-yt-dlp -x --audio-format m4a $url --no-playlist
+#yt-dlp --cookies-from-browser chrome -x --audio-format m4a $url --no-playlist
+#yt-dlp --js-runtime node --remote-components ejs:github --cookies-from-browser chrome -x --audio-format m4a --no-playlist "$url"
+#yt-dlp --downloader ffmpeg --js-runtime node --remote-components ejs:github --cookies-from-browser chrome -x --audio-format best --no-playlist "$url"
+
+yt-dlp -f "ba[ext=webm]/ba" -x --audio-format opus --downloader aria2c --js-runtime node --remote-components ejs:github --cookies-from-browser chrome --no-playlist "$url"
 
 fct999
 
