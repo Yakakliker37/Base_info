@@ -29,7 +29,7 @@ pry26111501=$(NEWT_COLORS="$info" whiptail --inputbox "$var25070203 : Adresse IP
 pry26111502=$(NEWT_COLORS="$info" whiptail --inputbox "$var25070203 : Partage" --title "$ver" 10 60 3>&1 1>&2 2>&3)
 pry26111503=$(NEWT_COLORS="$info" whiptail --inputbox "$var25070203 : Point de montage" --title "$ver" 10 60 3>&1 1>&2 2>&3)
 pry26111504=$(NEWT_COLORS="$info" whiptail --inputbox "$var25070203 : Login" --title "$ver" 10 60 3>&1 1>&2 2>&3)
-pry26111505=$(NEWT_COLORS="$info" whiptail --passwordbox "$var25070203 : Mot de passe" --title "$ver" 10 60 3>&1 1>&2 2>&3)
+#pry26111505=$(NEWT_COLORS="$info" whiptail --passwordbox "$var25070203 : Mot de passe" --title "$ver" 10 60 3>&1 1>&2 2>&3)
 
 pry26111506=credentials-$pry26111503
 pry26111507=mnt-$pry26111503.mount
@@ -38,6 +38,48 @@ pry26111509=attendre-$pry26111503
 
 }
 
+fct26111401(){
+# 	Mot de passe de connexion
+while true; do
+    pry26082805=$(NEWT_COLORS="$info" whiptail --passwordbox "$var25070203 : Mot de passe" --title "$ver" 10 60 3>&1 1>&2 2>&3)
+    status=$?
+
+    if [ "$status" -ne 0 ]; then
+        unset pry26082805 pry26082806
+        echo "Saisie annulée par l'utilisateur."
+    NEWT_COLORS="$alert" whiptail --msgbox "Saisie annulée." --title "Annulation" 10 60
+
+        return 1
+    fi
+
+    if [ -z "$pry26082805" ]; then
+        unset pry26082805
+        NEWT_COLORS="$alert" whiptail --msgbox "$var25042301 : Le mot de passe ne peut pas être vide !" --title "Erreur de saisie" 10 60
+        continue
+    fi
+
+    pry26082806=$(NEWT_COLORS="$info" whiptail --passwordbox "Confirme le mot de passe" --title "$ver" 10 60 3>&1 1>&2 2>&3)
+    status=$?
+
+    if [ "$status" -ne 0 ]; then
+        unset pry26082805 pry26082806
+        echo "Confirmation annulée par l'utilisateur."
+    NEWT_COLORS="$alert" whiptail --msgbox "Confirmation annulée." --title "Annulation" 10 60
+
+        return 1
+    fi
+
+    if [ "$pry26082805" = "$pry26082806" ]; then
+        pry26111505=$pry26082805
+        unset pry26082805 pry26082806
+        break
+    fi
+
+    unset pry26082805 pry26082806
+    NEWT_COLORS="$alert" whiptail --msgbox "Les mots de passe ne correspondent pas. Recommencez." --title "Erreur de saisie" 10 60
+done
+
+}
 
 fct26111502() {
 # Création du credential
@@ -88,7 +130,7 @@ fct26111504(){
 sudo touch /$HOME/$pry26111509.sh
 sudo tee /$HOME/$pry26111509.sh <<EOF
 #!/bin/bash
-# Usage : attendre-ip.sh <IP> <unité> [intervalle en secondes]
+# Usage : attendre-XXX.sh <IP> <unité> [intervalle en secondes]
 
 IP="${1:-$pry26111501}" # Adresse IP VPN du NAS à contrôler avant montage
 SERVICE="${2:-$pry26111507}" # Service de montage à lancer
@@ -112,7 +154,6 @@ done
 EOF
 
 sudo install -m 755 /$HOME/$pry26111509.sh /usr/local/bin/
-
 
 }
 
@@ -215,6 +256,15 @@ fct26111505
 fct26111506
 fct26111507
 
+unset pry26111501
+unset pry26111502
+unset pry26111503
+unset pry26111504
+unset pry26111505
+unset pry26111506
+unset pry26111507
+unset pry26111508
+unset pry26111509
 }
 
 
